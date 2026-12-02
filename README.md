@@ -4,7 +4,7 @@ NestJS 12 API for accommodation cards and bookings. The application uses Postgre
 
 ## Run locally
 
-For a local development run, `npm run dev:db` starts an embedded PostgreSQL 18 cluster bound to `127.0.0.1:5432`. It persists data in the ignored `.local-postgres/` folder and does not install a Windows service. Keep that terminal open. In a second terminal, run `npm run migration:run` once, then `npm run start:dev`. Swagger is at `http://localhost:3000/api/docs`.
+For a one-command local development run, use `npm run start:local`. It builds the API, creates ignored `.env.local` secrets on first run, starts an embedded PostgreSQL 18 cluster bound to `127.0.0.1:5432`, applies migrations, and starts the API. Database files persist in the ignored `.local-postgres/` folder. Swagger is at `http://localhost:3000/api/docs`.
 
 The workspace `.env` is local and ignored by Git. It is configured for the embedded dev database with generated JWT secrets. For a normal PostgreSQL server, copy `.env.example` to `.env` and use its connection URL plus two different random JWT secrets (at least 32 characters). The embedded database is only for local development; use managed or separately installed PostgreSQL in production.
 
